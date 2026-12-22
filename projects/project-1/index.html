@@ -10,27 +10,30 @@
   <body>
     <div class="site-layout">
       <aside class="sidebar">
-        <a class="site-name" href="/">Abhinav Kanneganti</a>
-        <nav aria-label="Main navigation">
-          <a class="nav-link" href="/">Home</a>
-          <div class="nav-projects">
-            <div class="nav-projects-heading">
-              <a class="nav-link" href="/projects/">Projects</a>
-              <details class="nav-dropdown" open>
-                <summary aria-label="Toggle project list">
-                  <span class="nav-chevron" aria-hidden="true"></span>
-                </summary>
-                <div class="nav-submenu">
-                  <a class="nav-link" href="/projects/project-1/" aria-current="page">Project 1</a>
-                  <a class="nav-link" href="/projects/project-2/">Project 2</a>
-                </div>
-              </details>
+        <div class="sidebar-panel">
+          <a class="site-name" href="/">Abhinav Kanneganti</a>
+          <nav aria-label="Main navigation">
+            <a class="nav-link" href="/">Home</a>
+            <div class="nav-projects">
+              <div class="nav-projects-heading">
+                <a class="nav-link" href="/projects/">Projects</a>
+                <details class="nav-dropdown" open>
+                  <summary aria-label="Toggle project list">
+                    <span class="nav-chevron" aria-hidden="true"></span>
+                  </summary>
+                  <div class="nav-submenu">
+                    <a class="nav-link" href="/projects/project-1/" aria-current="page">Project 1</a>
+                    <a class="nav-link" href="/projects/project-2/">Project 2</a>
+                  </div>
+                </details>
+              </div>
             </div>
-          </div>
-        </nav>
+          </nav>
+        </div>
       </aside>
 
       <main class="page-content">
+        <div class="page-background" aria-hidden="true"></div>
         <article class="page-shell project-detail">
           <p class="eyebrow">Project 01</p>
           <h1>Project 1</h1>

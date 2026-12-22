@@ -33,10 +33,27 @@ body {
   position: fixed;
   inset: 0 auto 0 0;
   width: 248px;
-  padding: 36px 18px;
+  z-index: 10;
+  padding: 18px;
   background: rgba(13, 22, 40, 0.96);
   border-right: 1px solid #1d2c45;
   backdrop-filter: blur(12px);
+}
+
+.sidebar-panel {
+  min-height: 100%;
+  padding: 18px 0;
+  border: 1px solid rgba(120, 150, 191, 0.12);
+  border-radius: 10px;
+  background:
+    linear-gradient(145deg, rgba(49, 91, 150, 0.1), transparent 55%),
+    #0d1628;
+}
+
+.sidebar-panel .site-name,
+.sidebar-panel nav {
+  margin-right: 12px;
+  margin-left: 12px;
 }
 
 .site-name {
@@ -130,15 +147,29 @@ nav {
 }
 
 .page-content {
+  position: relative;
+  overflow: hidden;
   min-height: 100vh;
   margin-left: 248px;
   padding: clamp(48px, 7vw, 88px);
+  background: #080d18;
+}
+
+.page-background {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
   background:
-    radial-gradient(circle at 85% 12%, rgba(49, 91, 150, 0.12), transparent 26rem),
-    #080d18;
+    linear-gradient(rgba(120, 150, 191, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(120, 150, 191, 0.035) 1px, transparent 1px),
+    radial-gradient(circle at 82% 18%, rgba(49, 91, 150, 0.22), transparent 24rem);
+  background-size: 40px 40px, 40px 40px, auto;
+  mask-image: linear-gradient(to bottom, black 0%, transparent 82%);
 }
 
 .page-shell {
+  position: relative;
+  z-index: 1;
   max-width: 860px;
 }
 
@@ -287,7 +318,7 @@ h1 {
   .sidebar {
     position: static;
     width: auto;
-    padding: 18px 16px;
+    padding: 12px;
     border-right: 0;
     border-bottom: 1px solid #1d2c45;
   }
