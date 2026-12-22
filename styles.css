@@ -1,8 +1,9 @@
 :root {
   color: #e6edf7;
   background: #080d18;
-  font-family: Arial, sans-serif;
+  font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   line-height: 1.5;
+  font-synthesis: none;
 }
 
 * {
@@ -19,6 +20,11 @@ body {
   background: #080d18;
 }
 
+::selection {
+  background: #315b96;
+  color: #ffffff;
+}
+
 .site-layout {
   min-height: 100vh;
 }
@@ -26,10 +32,11 @@ body {
 .sidebar {
   position: fixed;
   inset: 0 auto 0 0;
-  width: 260px;
-  padding: 32px 20px;
-  background: #0d1628;
+  width: 248px;
+  padding: 36px 18px;
+  background: rgba(13, 22, 40, 0.96);
   border-right: 1px solid #1d2c45;
+  backdrop-filter: blur(12px);
 }
 
 .site-name {
@@ -48,10 +55,11 @@ nav {
 
 .nav-link {
   display: block;
-  padding: 9px 12px;
+  padding: 10px 12px;
   border-radius: 6px;
   color: #c1ccdc;
   text-decoration: none;
+  transition: background 160ms ease, color 160ms ease;
 }
 
 .nav-link:hover,
@@ -113,6 +121,7 @@ nav {
   border: 1px solid #1d2c45;
   border-radius: 6px;
   background: #0d1628;
+  box-shadow: 0 12px 28px rgba(3, 7, 18, 0.32);
 }
 
 .nav-submenu .nav-link {
@@ -122,22 +131,163 @@ nav {
 
 .page-content {
   min-height: 100vh;
-  margin-left: 260px;
-  padding: 56px;
+  margin-left: 248px;
+  padding: clamp(48px, 7vw, 88px);
+  background:
+    radial-gradient(circle at 85% 12%, rgba(49, 91, 150, 0.12), transparent 26rem),
+    #080d18;
+}
+
+.page-shell {
+  max-width: 860px;
+}
+
+.eyebrow {
+  margin: 0 0 18px;
+  color: #7896bf;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
 }
 
 h1 {
   margin: 0;
   color: #f3f6fb;
-  font-size: 36px;
-  line-height: 1.2;
+  font-size: clamp(44px, 7vw, 84px);
+  line-height: 0.98;
+  letter-spacing: -0.045em;
+}
+
+.lede {
+  max-width: 620px;
+  margin: 24px 0 0;
+  color: #aeb9ca;
+  font-size: clamp(18px, 2vw, 24px);
+  line-height: 1.55;
+}
+
+.home-shell {
+  min-height: calc(100vh - clamp(96px, 14vw, 176px));
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.home-links {
+  display: flex;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.home-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 18px;
+  padding: 12px 14px;
+  border: 1px solid #29415f;
+  border-radius: 6px;
+  color: #e7edf7;
+  text-decoration: none;
+  transition: border-color 160ms ease, background 160ms ease;
+}
+
+.home-links a:hover {
+  border-color: #7896bf;
+  background: #0d1628;
+}
+
+.section-rule {
+  width: 100%;
+  max-width: 860px;
+  height: 1px;
+  margin-top: 48px;
+  background: #1d2c45;
+}
+
+.project-list {
+  margin-top: 48px;
+  border-top: 1px solid #1d2c45;
+}
+
+.project-list a {
+  display: grid;
+  grid-template-columns: 48px 1fr 24px;
+  align-items: center;
+  min-height: 112px;
+  border-bottom: 1px solid #1d2c45;
+  color: #f3f6fb;
+  text-decoration: none;
+  transition: padding 160ms ease, background 160ms ease;
+}
+
+.project-list a:hover {
+  padding: 0 14px;
+  background: #0d1628;
+}
+
+.project-index {
+  color: #7896bf;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.project-list strong {
+  display: block;
+  font-size: 24px;
+}
+
+.project-list small {
+  display: block;
+  margin-top: 5px;
+  color: #8d9aab;
+  font-size: 13px;
+}
+
+.project-arrow {
+  justify-self: end;
+  color: #7896bf;
+}
+
+.project-meta {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin: 48px 0 24px;
+  border-top: 1px solid #1d2c45;
+}
+
+.project-meta div {
+  padding-top: 14px;
+}
+
+.project-meta dt {
+  color: #7896bf;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.project-meta dd {
+  margin: 6px 0 0;
+  color: #c1ccdc;
+  font-size: 14px;
+}
+
+.project-placeholder {
+  min-height: 420px;
+  border: 1px solid #1d2c45;
+  border-radius: 8px;
+  background:
+    linear-gradient(135deg, rgba(49, 91, 150, 0.16), transparent 55%),
+    #0d1628;
 }
 
 @media (max-width: 640px) {
   .sidebar {
     position: static;
     width: auto;
-    padding: 20px 16px;
+    padding: 18px 16px;
     border-right: 0;
     border-bottom: 1px solid #1d2c45;
   }
@@ -149,10 +299,30 @@ h1 {
   .page-content {
     min-height: auto;
     margin-left: 0;
-    padding: 32px 20px;
+    padding: 40px 20px;
   }
 
   h1 {
-    font-size: 30px;
+    font-size: 44px;
+  }
+
+  .home-shell {
+    min-height: calc(100vh - 180px);
+  }
+
+  .home-links {
+    flex-direction: column;
+  }
+
+  .home-links a {
+    justify-content: space-between;
+  }
+
+  .project-meta {
+    grid-template-columns: 1fr;
+  }
+
+  .project-placeholder {
+    min-height: 280px;
   }
 }
